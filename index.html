@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoCircuit – Smart E-Waste Management</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script></head>
+<body>
+<aside id="side"><div class="brand">♻ EcoCircuit</div>
+<nav id="nav">
+<a href="#dashboard">📊 Dashboard</a><a href="#classify">🔎 Classification</a><a href="#recommend">💡 Disposal advice</a>
+<a href="#centres">📍 Centres</a><a href="#request">🚚 Collection request</a><a href="#calc">🌍 Impact calculator</a>
+<a href="#analytics">📈 Analytics</a><a href="#awareness">📚 Awareness</a><a href="#history">🗂 History</a></nav></aside>
+<div id="main">
+<header><button id="menu" aria-label="Menu">☰</button><h1 id="title">Dashboard</h1><div class="pts" title="Green points">🌿 <b id="pts">0</b> pts · <span id="lvl"></span></div></header>
+<main>
+<section id="dashboard"><div class="grid" id="stats"></div>
+<div class="card"><h3>Recycling progress</h3><div class="bar"><i id="prog"></i></div><p id="progTxt" class="muted"></p></div>
+<div class="card"><h3>Green rewards</h3><p class="muted">Points are virtual and earned when a request is marked as collected: 10 per item + 5 per kg.</p><div id="badges" class="badges"></div></div>
+<button class="ghost" id="reset">Reset to sample data</button></section>
+
+<section id="classify"><div class="card"><h3>Classify an item</h3><select id="clsItem"></select><div id="clsOut"></div></div></section>
+
+<section id="recommend"><div class="card"><h3>Repair, reuse, donate or recycle?</h3>
+<p class="muted">Rule-based logic (no AI/ML) using the item type, condition and age.</p>
+<div class="row"><label>Item<select id="rcItem"></select></label>
+<label>Condition<select id="rcCond"><option value="good">Works well</option><option value="minor">Minor fault</option><option value="major">Major fault</option><option value="dead">Dead / damaged</option></select></label>
+<label>Age (years)<input type="number" id="rcAge" min="0" max="30" value="3"></label></div>
+<button id="rcGo">Get recommendation</button><div id="rcOut"></div></div></section>
+
+<section id="centres"><div class="card"><h3>Find a centre</h3>
+<p class="warn">⚠ Demonstration data: these centres are sample entries, not verified. Check the CPCB / State Pollution Control Board list of authorised recyclers before visiting.</p>
+<div class="row"><input id="cSearch" placeholder="Search by name or area"><button id="cLoc">Use my location</button></div>
+<div id="cList"></div></div></section>
+
+<section id="request"><div class="card"><h3>Request e-waste collection</h3>
+<p class="muted">Simulated: no real pickup is booked. The request is saved in this browser.</p>
+<form id="rqForm"><div class="row"><label>Device<select id="rqItem" required></select></label>
+<label>Quantity<input type="number" id="rqQty" min="1" value="1" required></label>
+<label>Condition<select id="rqCond"><option>Working</option><option>Faulty</option><option>Damaged</option></select></label></div>
+<div class="row"><label>Location<input id="rqLoc" required placeholder="Area, city"></label>
+<label>Preferred date<input type="date" id="rqDate" required></label></div>
+<button>Submit request</button></form><p id="rqMsg" class="ok"></p></div></section>
+
+<section id="calc"><div class="card"><h3>Environmental impact calculator</h3>
+<div class="row"><label>Item<select id="caItem"></select></label><label>Quantity<input type="number" id="caQty" min="1" value="1"></label>
+<label>Weight each (kg)<input type="number" id="caW" step="0.01" min="0.01"></label></div>
+<div id="caOut"></div>
+<p class="muted small">Assumptions: default weights are typical averages. Recovery rate is taken as 80% of mass (illustrative). Carbon figure uses an assumed 2 kg CO₂e avoided per kg recycled. These are rough estimates for learning, not measured values.</p></div></section>
+
+<section id="analytics"><div class="two"><div class="card"><h3>E-waste by category (kg)</h3><canvas id="ch1"></canvas></div>
+<div class="card"><h3>Recycled vs pending</h3><canvas id="ch2"></canvas></div></div>
+<div class="card"><h3>Monthly disposal records (items)</h3><canvas id="ch3"></canvas></div></section>
+
+<section id="awareness"><div class="two">
+<div class="card"><h3>Why it matters</h3><ul><li>E-waste contains lead, mercury, cadmium and brominated flame retardants that leach into soil and groundwater.</li><li>Burning cables releases toxic dioxins and furans.</li><li>Lithium batteries can start fires in bins and trucks.</li><li>Informal recycling harms workers' health.</li><li>Discarded devices waste recoverable gold, copper and rare metals.</li></ul></div>
+<div class="card"><h3>Safe recycling guidelines</h3><ul><li>Back up and wipe personal data first.</li><li>Never throw batteries or devices in household waste.</li><li>Use authorised collection centres or manufacturer take-back.</li><li>Tape battery terminals and store them dry.</li><li>Repair or donate working devices first.</li><li>Do not dismantle devices yourself.</li></ul></div></div></section>
+
+<section id="history"><div class="card"><h3>Disposal history</h3><div class="scroll"><table><thead><tr><th>Date</th><th>Device</th><th>Qty</th><th>Weight</th><th>Location</th><th>Status</th><th></th></tr></thead><tbody id="hBody"></tbody></table></div></div></section>
+</main>
+<footer>EcoCircuit | BCS508 – Environmental Studies and E-Waste Management</footer></div>
+<script src="script.js"></script></body></html>
